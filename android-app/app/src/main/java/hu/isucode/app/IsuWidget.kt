@@ -82,7 +82,7 @@ class IsuWidget : AppWidgetProvider() {
                 v.setTextViewText(R.id.updated, d.optString("at"))
             }
             v.setOnClickPendingIntent(R.id.root, open(c, 1, "#/"))
-            v.setOnClickPendingIntent(R.id.tile1, open(c, 2, "#/"))
+            v.setOnClickPendingIntent(R.id.tile1, open(c, 2, "#/naptar"))
             v.setOnClickPendingIntent(R.id.tile2, open(c, 3, "#/postafiok"))
             v.setOnClickPendingIntent(R.id.tile3, open(c, 4, "#/ugyfelszerzes"))
             v.setOnClickPendingIntent(R.id.tile4, open(c, 5, "#/ugyfelszerzes"))
@@ -150,6 +150,7 @@ class SummaryWorker(private val c: Context, p: WorkerParameters) : Worker(c, p) 
         if (token == null) {
             Vault.prefs(c).edit().remove("last").apply()
             IsuWidget.render(c, null)
+            runCatching { Widgets.renderAll(c, null) }
             return Result.success()
         }
         return try {
@@ -162,12 +163,14 @@ class SummaryWorker(private val c: Context, p: WorkerParameters) : Worker(c, p) 
             if (code == 401) {
                 Vault.clear(c)
                 IsuWidget.render(c, null)
+                runCatching { Widgets.renderAll(c, null) }
                 return Result.success()
             }
             if (code != 200) return Result.retry()
             val d = JSONObject(con.inputStream.bufferedReader().readText())
             Vault.prefs(c).edit().putString("last", d.toString()).apply()
             IsuWidget.render(c, d)
+            runCatching { Widgets.renderAll(c, d) }
             IsuWidget.notifyChanges(c, d)
             IsuWidget.notifyUpdate(c)
             Result.success()

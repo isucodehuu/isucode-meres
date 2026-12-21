@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="widget_desc">Mai teendők, új válaszok és a levélküldés állása</string>
+    <string name="wd_radvar">Amiben a döntésedre várok: érdeklődők, időpontok, kérdések</string>
+    <string name="wd_hivas">Kiket kell ma felhívnod</string>
+    <string name="wd_naptar">A mai és a következő napok teendői, hívásai</string>
+    <string name="wd_levelek">Olvasatlan levelek: ki írt és miről</string>
+    <string name="wd_oldalak">Az ügyféloldalak elérhetősége</string>
+    <string name="wd_claude">Hány levelet írt ma Claude helyetted, és hányan várnak válaszra</string>
+    <string name="wd_latogatok">Az ügyféloldalak látogatói ma és a héten</string>
+    <string name="wd_google">Az isucode.hu a Google-ben: kattintások és megjelenések</string>
+    <string name="wd_indito">Gyorsgombok: Ügyféltábla, Naptár, Levelek, Isu bot</string>
 </resources>

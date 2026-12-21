@@ -41,13 +41,121 @@
         <receiver
             android:name=".IsuWidget"
             android:exported="true"
-            android:label="IsuCode – mai teendők">
+            android:label="IsuCode – Áttekintés">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".RadVarWidget"
+            android:exported="true"
+            android:label="IsuCode – Rád vár">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_radvar_info" />
+        </receiver>
+
+        <receiver
+            android:name=".HivasWidget"
+            android:exported="true"
+            android:label="IsuCode – Kit hívj">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_hivas_info" />
+        </receiver>
+
+        <receiver
+            android:name=".NaptarWidget"
+            android:exported="true"
+            android:label="IsuCode – Naptár">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_naptar_info" />
+        </receiver>
+
+        <receiver
+            android:name=".LevelekWidget"
+            android:exported="true"
+            android:label="IsuCode – Új levelek">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_levelek_info" />
+        </receiver>
+
+        <receiver
+            android:name=".ClaudeWidget"
+            android:exported="true"
+            android:label="IsuCode – Claude levelez">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_claude_info" />
+        </receiver>
+
+        <receiver
+            android:name=".LatogatokWidget"
+            android:exported="true"
+            android:label="IsuCode – Látogatók">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_latogatok_info" />
+        </receiver>
+
+        <receiver
+            android:name=".GoogleWidget"
+            android:exported="true"
+            android:label="IsuCode – Google">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_google_info" />
+        </receiver>
+
+        <receiver
+            android:name=".OldalakWidget"
+            android:exported="true"
+            android:label="IsuCode – Oldalak állapota">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_oldalak_info" />
+        </receiver>
+
+        <receiver
+            android:name=".InditoWidget"
+            android:exported="true"
+            android:label="IsuCode – Gyorsindító">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_indito_info" />
         </receiver>
     </application>
 </manifest>

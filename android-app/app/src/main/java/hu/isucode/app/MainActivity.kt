@@ -275,6 +275,18 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun deviceId(): String = Vault.deviceId(this@MainActivity)
 
+        /** Van-e már olvasó token a kezdőképernyős widgetekhez. */
+        @JavascriptInterface
+        fun hasWidget(): Boolean = Vault.widgetToken(this@MainActivity) != null
+
+        /** A widgetek olvasó tokenjének mentése (ujjlenyomat nélkül; belépni ezzel nem lehet). */
+        @JavascriptInterface
+        fun setWidgetToken(widgetToken: String, deviceId: String) {
+            if (!ok() || !Regex("^[a-f0-9]{64}$").matches(widgetToken)) return
+            Vault.prefs(this@MainActivity).edit().putString("widget", widgetToken).putString("device", deviceId.take(40)).apply()
+            IsuWidget.refreshNow(this@MainActivity)
+        }
+
         @JavascriptInterface
         fun deviceName(): String = "${Build.MANUFACTURER.replaceFirstChar { it.uppercase() }} ${Build.MODEL}".take(60)
 
